@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* Theme is class-driven so the toggle can override the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Surfaces — warm newsprint. */
+  --bg: #f6f1e6;
+  --surface: #fffdf8;
+  --surface-2: #ede5d5;
+  --border: #ddd1ba;
+  --fg: #17130e;
+  --muted: #6b6053;
+
+  /* Brand. Constant across themes so badges stay recognisable. */
+  --signal: #e03a24;
+  --signal-soft: #fde3dd;
+  --amber: #e08a12;
+  --amber-soft: #fbeccd;
+  --leaf: #16704b;
+  --leaf-soft: #d8ecdf;
+  --slate: #4a5568;
+  --slate-soft: #e4e7ec;
+}
+
+.dark {
+  --bg: #100e0c;
+  --surface: #1a1714;
+  --surface-2: #241f1a;
+  --border: #383029;
+  --fg: #f4efe6;
+  --muted: #a3968a;
+
+  --signal: #ff6a52;
+  --signal-soft: #3d1712;
+  --amber: #f5b23e;
+  --amber-soft: #3a2a0c;
+  --leaf: #4fc08d;
+  --leaf-soft: #10321f;
+  --slate: #a8b3c4;
+  --slate-soft: #262b33;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-slate: var(--slate);
+  --color-slate-soft: var(--slate-soft);
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Sticky header + section anchors. */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /**
+   * The dark poster panels. These stay dark in both themes rather than
+   * inverting — amber on light cream fails contrast, and a panel that flips
+   * colour with the theme stops reading as a deliberate accent.
+   *
+   * It works by re-pointing the two surface variables locally, so every
+   * `bg-fg` / `text-bg` / `border-bg/20` inside keeps meaning what it meant.
+   */
+  .panel-ink {
+    --bg: #f4efe6;
+    --fg: #14110e;
+    --amber: #f5b23e;
+    --signal: #ff6a52;
+    background: var(--fg);
+    color: var(--bg);
+  }
+}
+
+@layer utilities {
+  /* Oversized editorial headings — the thing that carries the whole design. */
+  .text-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  .text-kicker {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Hard offset shadow. No blur — it should read as print, not as a card UI. */
+  .shadow-hard {
+    box-shadow: 4px 4px 0 0 var(--fg);
+  }
+  .shadow-hard-sm {
+    box-shadow: 2px 2px 0 0 var(--fg);
+  }
+
+  .marquee-track {
+    animation: marquee 38s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.35;
+      transform: scale(0.8);
+    }
+  }
+}
